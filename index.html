@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Kein 🍈</title>
+    
+    <!-- Import Font Lucu & Rame -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lobster&family=Patrick+Hand&family=Rubik+Bubbles&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- TEMA WARNA MILKITA MELON --- */
+        :root {
+            --melon-main: #a8e6cf; /* Hijau Melon Cerah */
+            --melon-dark: #81c784;
+            --pink-soft: #ffd3e0;  /* Pink Susu */
+            --pink-hot: #ff8fa3;   /* Pink Aksen */
+            --cream: #fffdf9;
+            --choco: #5d4037;      /* Warna Teks Utama */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--melon-main);
+            color: var(--choco);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* Pola Background Polkadot Halus */
+            background-image: 
+                radial-gradient(circle, #ffffff 15%, transparent 15%), 
+                radial-gradient(circle, #ffffff 15%, transparent 15%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            margin: 40px 0;
+        }
+
+        /* --- ORNAMEN HEBOH (Floating Elements) --- */
+        .ornament {
+            position: fixed;
+            font-size: 2.5rem;
+            animation: float 4s ease-in-out infinite;
+            z-index: 1;
+            opacity: 0.9;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 2px rgba(0,0,0,0.1));
+        }
+        .o1 { top: 5%; left: 5%; animation-delay: 0s; font-size: 3rem; }
+        .o2 { top: 10%; right: 10%; animation-delay: 1.5s; font-size: 2.5rem; }
+        .o3 { bottom: 15%; left: 5%; animation-delay: 2s; font-size: 4rem; }
+        .o4 { bottom: 8%; right: 5%; animation-delay: 0.5s; font-size: 3rem; }
+        .o5 { top: 40%; left: -5%; animation-delay: 1s; font-size: 2rem; }
+        .o6 { top: 50%; right: -5%; animation-delay: 2.5s; font-size: 3.5rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(15deg); }
+        }
+
+        /* --- STYLE KARTU UTAMA --- */
+        .card {
+            background: var(--cream);
+            padding: 25px;
+            border-radius: 30px;
+            border: 6px solid white;
+            box-shadow: 
+                0 0 0 8px var(--pink-soft), 
+                0 20px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            max-height: 80vh; 
+            overflow-y: auto;
+        }
+        
+        .card::-webkit-scrollbar { width: 8px; }
+        .card::-webkit-scrollbar-track { background: transparent; }
+        .card::-webkit-scrollbar-thumb { background: var(--pink-soft); border-radius: 10px; }
+
+        h1 {
+            font-family: 'Lobster', cursive;
+            font-size: 2.2em;
+            color: var(--pink-hot);
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 0 white;
+        }
+
+        /* --- INPUT FORM STYLES --- */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+            width: 85%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .label-tanya {
+            font-weight: bold;
+            color: var(--melon-dark);
+            margin-bottom: 5px;
+            display: block;
+            font-size: 1.1em;
+        }
+
+        .clue-text {
+            font-size: 0.95em; 
+            color: #888; 
+            font-style: italic; 
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .cute-input {
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 15px;
+            border: 2px solid var(--pink-soft); 
+            outline: none;
+            text-align: center; 
+            font-family: inherit; 
+            font-size: 1em;
+            background: #fff;
+            box-sizing: border-box; /* Agar padding gak ngerusak layout */
+            transition: 0.3s;
+        }
+        .cute-input:focus { border-color: var(--pink-hot); box-shadow: 0 0 10px rgba(255, 143, 163, 0.2); }
+
+        .btn {
+            background: var(--pink-hot); color: white; border: none;
+            padding: 12px 30px; border-radius: 50px; font-size: 1.2em;
+            font-family: 'Patrick Hand', cursive; cursor: pointer;
+            box-shadow: 0 5px 0 #e06c85; width: 100%; margin-top: 10px;
+            transition: transform 0.1s;
+        }
+        .btn:active { transform: translateY(4px); box-shadow: none; }
+        .btn-green { background: var(--melon-dark); box-shadow: 0 5px 0 #5da360; }
+
+        /* --- TIMELINE --- */
+        .timeline { position: relative; padding-left: 25px; text-align: left; margin-top: 20px; }
+        .timeline::before { content: ''; position: absolute; left: 5px; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(to bottom, var(--pink-hot) 0, var(--pink-hot) 10px, transparent 10px, transparent 20px); border-radius: 5px; }
+        .timeline-item { position: relative; margin-bottom: 35px; animation: slideIn 0.6s forwards; opacity: 0; }
+        .timeline-item::before { content: '🍈'; position: absolute; left: -32px; top: 0; font-size: 1.2rem; background: var(--cream); border-radius: 50%; z-index: 2; }
+        .t-date { font-family: 'Rubik Bubbles', cursive; color: var(--melon-dark); font-size: 1.1em; margin-bottom: 8px; text-transform: uppercase; }
+        .t-content { font-size: 0.95em; line-height: 1.6; background: #f1fcf5; padding: 15px; border-radius: 15px; border: 2px dashed var(--melon-main); color: #555; }
+        
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.9s; }
+        .timeline-item:nth-child(6) { animation-delay: 1.1s; }
+        .timeline-item:nth-child(7) { animation-delay: 1.3s; }
+        
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* --- GAME METER --- */
+        .meter-box { height: 35px; background: #eee; border-radius: 20px; border: 3px solid white; overflow: hidden; margin: 20px 0; box-shadow: inset 0 2px 5px rgba(0,0,0,0.1); }
+        .meter-fill { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--pink-hot), var(--pink-hot) 10px, var(--pink-soft) 10px, var(--pink-soft) 20px); transition: width 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .click-heart { font-size: 5rem; cursor: pointer; user-select: none; transition: 0.1s; display: inline-block; }
+        .click-heart:active { transform: scale(0.8); }
+
+        /* --- UNDANGAN STYLE --- */
+        .invitation-paper { background: #fff; padding: 25px; border: 4px dashed var(--choco); position: relative; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .badge-lebay { position: absolute; top: -20px; right: -20px; width: 85px; height: 85px; background: var(--pink-hot); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Rubik Bubbles', cursive; font-size: 0.8em; transform: rotate(20deg); border: 3px solid white; box-shadow: 0 5px 10px rgba(0,0,0,0.2); animation: pulseBadge 1.5s infinite alternate; }
+        @keyframes pulseBadge { from { transform: rotate(20deg) scale(1); } to { transform: rotate(20deg) scale(1.1); } }
+        .kop-surat { border-bottom: 4px double var(--choco); padding-bottom: 15px; margin-bottom: 20px; }
+
+        /* --- UTILITY --- */
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.8s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+
+    </style>
+</head>
+<body>
+
+    <!-- ORNAMEN MELAYANG -->
+    <div class="ornament o1">☁️</div>
+    <div class="ornament o2">🎀</div>
+    <div class="ornament o3">🍈</div>
+    <div class="ornament o4">🍭</div>
+    <div class="ornament o5">💖</div>
+    <div class="ornament o6">🧸</div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+
+        <!-- 1. LOGIN -->
+        <div id="section-login" class="card">
+            <h1>STOP! ✋</h1>
+            <p style="margin-bottom: 25px;">Pemeriksaan identitas orang lucu.</p>
+            
+            <!-- Pertanyaan 1 -->
+            <div class="input-group">
+                <span class="label-tanya">1. Username:</span>
+                <span class="clue-text">(Isi dengan nama panggilan kamu)</span>
+                <input type="text" id="username" class="cute-input" placeholder="Nama kamu..." autocomplete="off">
+            </div>
+            
+            <!-- Pertanyaan 2 -->
+            <div class="input-group">
+                <span class="label-tanya">2. Password:</span>
+                <span class="clue-text">(Panggilan sayang dari aku yang paling kamu suka...)</span>
+                <span class="clue-text" style="color: #ff8fa3; font-size: 0.85em; margin-top: -5px;">*Clue: belakangnya pake "h" yaa!</span>
+                <input type="password" id="password" class="cute-input" placeholder="Jawabannya..." autocomplete="off">
+            </div>
+            
+            <button onclick="checkLogin()" class="btn btn-green">Masuk ✅</button>
+            <p id="error-msg" style="display:none; color:#ff6b6b; font-size:0.9em; margin-top:10px;">Masih salah wlee 😜</p>
+        </div>
+
+        <!-- 2. GAME LOVE METER -->
+        <div id="section-game" class="card hidden">
+            <h1>Isi Tabung Cinta! 🔋</h1>
+            <p>Klik tombol Hati di bawah sampe meledak (penuh)!</p>
+            <div class="meter-box"><div id="love-fill" class="meter-fill"></div></div>
+            <div class="click-heart" onclick="clickHeart()">💖</div>
+            <p style="font-size:0.8em; color:#888;">Tap tap tap!</p>
+        </div>
+
+        <!-- 3. TIMELINE CERITA -->
+        <div id="section-timeline" class="card hidden">
+            <h1>Our Story So Far 📖</h1>
+            <p style="font-size: 0.9em; margin-bottom: 25px;">Gimana semesta bekerja...</p>
+            
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="t-date">6-7 November</div>
+                    <div class="t-content">
+                        <b>The Beginning at IDSC.</b><br>
+                        Pertama kali ketemu wujud aslinya. Jujur, aku inget banget momen pas Hymne Unair, kita gak sengaja saling tatap 👀. Aku juga diem-diem mulai tertarik pas liat kamu sempet diem waktu presentasi. <i>Cute.</i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="t-date">4 Desember</div>
+                    <div class="t-content">
+                        <b>The First Move.</b><br>
+                        Aku ngumpulin segenap keberanian buat reply story IG kamu yang nge-repost Ka Chechil (foto pas lomba). Deg-degan parah tapi gas terus! 🚀
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="t-date">4 - 20 Desember</div>
+                    <div class="t-content">
+                        <b>Laundry Reguler Era.</b><br>
+                        Kita chattan di IG. Aku bingung, balesan kamu tuh <i>excited</i> dan <i>welcoming</i> banget, TAPI... harus nunggu 2-3 hari kerja kayak laundry reguler! 🤣<br>
+                        Tapi di sini aku sadar, obrolan kita nyambung banget walau "delay".
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="t-date">20 - 24 Desember</div>
+                    <div class="t-content">
+                        <b>Moving to WhatsApp.</b><br>
+                        Akhirnya naik level ke WA (Oemji!). Di sini sifat asli kamu mulai keluar: banyak <i>asbun</i> yang agak-agak <i>flirty</i> ke aku HAHAHA. <br>
+                        Makin banyak nemu <i>little things</i> dan fakta unik yang ternyata kita mirip banget.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="t-date">24 - 25 Desember</div>
+                    <div class="t-content">
+                        <b>1st Deep Talk.</b><br>
+                        Entah kenapa tiba-tiba kamu bahas hal yang cenderung "curhat". Padahal kita sama-sama tipe yang susah terbuka sama orang baru.<br>
+                        Di momen ini, rasanya bukan cuma "mirip", tapi "klik" di level yang beda. 🌙
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="t-date">28 Desember</div>
+                    <div class="t-content">
+                        <b>The Turning Point.</b><br>
+                        Puncak ke-<i>asbun</i>-an kamu! Pas aku tanya kabar, kamu bilang bingung.<br> 
+                        <i>"But you know what, kenal Kakak itu salah satu hal yang bikin aku bingung."</i><br><br>
+                        Kamu bilang: <b>"Soalnya sebelumnya I've committed buat sendiri selamaaa-lamanya"</b>, tapi ternyata kamu luluh juga. <br>
+                        Di sini kita akhirnya sama-sama jujur soal perasaan. ❤️
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="t-date">29 Des - Sekarang</div>
+                    <div class="t-content">
+                        <b>Happy Days.</b><br>
+                        <i>And the rest is just us being happy everyday.</i><br>
+                        Walaupun LDR dan belum ketemu lagi sejak lomba, kita komit buat jalanin ini seterusnya. Aku bersyukur banget. ✨
+                    </div>
+                </div>
+
+            </div>
+
+            <button onclick="goToWish()" class="btn">Lanjut ke Pesan ➡️</button>
+        </div>
+
+        <!-- 4. UCAPAN ULANG TAHUN -->
+        <div id="section-wish" class="card hidden">
+            <h1 style="font-size: 2.5em;">Happy Birthday! 🎂</h1>
+            
+            <div style="text-align: left; padding: 10px;">
+                <p>Hai, Kesayanganku.</p>
+                
+                <p>
+                    Selamat bertambah usia ya. <br>
+                    Melihat perjalanan kita di timeline tadi, aku cuma bisa bilang: 
+                    <b>Semesta baik banget ya, udah nemuin kita?</b>
+                </p>
+
+                <p>
+                    Terima kasih udah jadi alasan aku senyum-senyum sendiri setiap hari. 
+                    Terima kasih udah ngebuka hati kamu buat aku, meskipun awalnya kamu ragu.
+                </p>
+
+                <p style="text-align: center; font-weight: bold; color: var(--pink-hot); font-size: 1.4em; margin: 25px 0;">
+                    "Loving is easy with you."
+                </p>
+
+                <p>
+                    Aku nggak sabar buat wujudkan semua rencana-rencana kita. 
+                    Kita sama-sama yakin kalau <i>we were meant to be with each other</i>, kan?
+                    Aku mau ini selamanya.
+                </p>
+                <p>
+                    Nah, untuk merayakan hari ini, aku punya satu "Surat Perintah" yang harus kita laksanakan.
+                </p>
+            </div>
+
+            <button onclick="showInvitation()" class="btn btn-green">Buka Surat Perintah 📢</button>
+        </div>
+
+        <!-- 5. UNDANGAN HEBOH -->
+        <div id="section-invite" class="card hidden">
+            
+            <div class="invitation-paper">
+                <!-- Badge Kocak -->
+                <div class="badge-lebay">WAJIB<br>DATANG</div>
+
+                <div class="kop-surat">
+                    <h2 style="font-family: 'Rubik Bubbles'; margin: 0; color: var(--choco);">SURAT KEPUTUSAN BERSAMA</h2>
+                    <span style="font-size: 0.8em; font-weight: bold;">NOMOR: 06/FEB/2026</span>
+                </div>
+
+                <div style="text-align: left; font-family: 'Patrick Hand', cursive; font-size: 1.15em;">
+                    <p><b>MENIMBANG:</b><br>
+                    1. Bahwa rindu ini sudah <i>overload</i> dan butuh penyaluran fisik (ketemu).<br>
+                    2. Bahwa aku sudah tidak sabar ingin menatap wajah cantikmu secara langsung dan bertemu pujaan hati.</p>
+
+                    <p><b>MEMUTUSKAN & MENETAPKAN:</b><br>
+                    Mengadakan agenda kenegaraan yang sangat sakral, yaitu:</p>
+
+                    <div style="background:var(--pink-soft); color: var(--choco); padding:15px; border-radius:15px; font-weight:bold; text-align:center; margin: 15px 0; border: 2px dashed var(--pink-hot);">
+                        ✨ OFFICIAL FIRST DATE ✨
+                    </div>
+
+                    <ul style="list-style: none; padding: 0; margin-top: 15px; line-height: 1.8;">
+                        <li>🗓 <b>Hari/Tanggal:</b> Jumat, 6 Februari 2026</li>
+                        <li>📍 <b>Lokasi TKP:</b> Jakarta</li>
+                        <li>👗 <b>Protokol Outfit:</b> Cantik Paripurna</li>
+                        <li>⚠️ <b>Sanksi:</b> Dilarang menolak, dilarang absen.</li>
+                    </ul>
+
+                    <p style="text-align: right; margin-top: 30px;">
+                        <b>Tertanda,</b><br>
+                        <span style="font-size: 0.8em;">(Pihak yang Tidak Sabar)</span><br>
+                        <b>Aku. ❤️</b>
+                    </p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 15px; font-weight: bold; color: var(--pink-hot);">See you soon, Cantik! 😘</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- KONFIGURASI LOGIN FINAL ---
+        const USERNAME_BENAR = "kein";     
+        const PASSWORD_BENAR = "sayangkuh"; 
+        // ------------------------------
+
+        let score = 0;
+
+        function checkLogin() {
+            const u = document.getElementById('username').value.toLowerCase().trim();
+            const p = document.getElementById('password').value.trim(); // Case sensitive
+            
+            if(u === USERNAME_BENAR && p === PASSWORD_BENAR) {
+                switchSection('section-login', 'section-game');
+            } else {
+                const err = document.getElementById('error-msg');
+                err.style.display = 'block';
+                // Animasi getar
+                const card = document.getElementById('section-login');
+                card.style.transform = "translateX(5px)";
+                setTimeout(() => card.style.transform = "translateX(0)", 100);
+            }
+        }
+
+        function clickHeart() {
+            if(score >= 100) return;
+            score += 15;
+            document.getElementById('love-fill').style.width = score + '%';
+            
+            const btn = document.querySelector('.click-heart');
+            btn.style.transform = "scale(1.3)";
+            setTimeout(() => btn.style.transform = "scale(1)", 100);
+
+            if(score >= 100) {
+                setTimeout(() => switchSection('section-game', 'section-timeline'), 600);
+            }
+        }
+
+        function goToWish() {
+            switchSection('section-timeline', 'section-wish');
+        }
+
+        function showInvitation() {
+            switchSection('section-wish', 'section-invite');
+            fireConfetti();
+        }
+
+        function switchSection(hideId, showId) {
+            document.getElementById(hideId).style.display = 'none';
+            const showEl = document.getElementById(showId);
+            showEl.classList.remove('hidden');
+            showEl.classList.add('fade-in');
+            window.scrollTo(0,0);
+        }
+
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let particles = [];
+        const colors = ['#ff8fa3', '#a8e6cf', '#ffd3e0', '#ffffff', '#ffeb3b'];
+
+        function fireConfetti() {
+            for (let i = 0; i < 200; i++) {
+                particles.push({
+                    x: window.innerWidth / 2, 
+                    y: window.innerHeight / 2,
+                    w: Math.random() * 10 + 5, 
+                    h: Math.random() * 10 + 5,
+                    vx: (Math.random() - 0.5) * 20,
+                    vy: (Math.random() - 0.5) * 20,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    drag: 0.95,
+                    gravity: 0.2
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let activeParticles = false;
+
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= p.drag;
+                
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.w, p.h);
+
+                if (p.y < canvas.height) activeParticles = true;
+            });
+
+            if (activeParticles) requestAnimationFrame(animateConfetti);
+        }
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
